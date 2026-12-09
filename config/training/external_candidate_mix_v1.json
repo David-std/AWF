@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "seed": "awf-external-pilot-v1-2026-12-09",
+  "tracks": [
+    {
+      "id": "editing_en",
+      "language": "en",
+      "terms_bucket": "declared_apache",
+      "repositories": ["grammarly/coedit", "wanyu/IteraTeR_human_sent", "wanyu/IteraTeR_full_sent"],
+      "purpose": "GENERAL_EDITING_SUPPORT",
+      "quotas": {"train": 6000, "validation": 500, "holdout": 300}
+    },
+    {
+      "id": "editing_es",
+      "language": "es",
+      "terms_bucket": "noncommercial_review",
+      "repositories": ["grammarly/medit"],
+      "purpose": "GENERAL_EDITING_SUPPORT",
+      "quotas": {"train": 2000, "validation": 200, "holdout": 100}
+    },
+    {
+      "id": "reconstruction_en",
+      "language": "en",
+      "terms_bucket": "mixed_terms_review",
+      "repositories": ["toloka/beemo"],
+      "purpose": "AI_TO_EXPERT_REVISION",
+      "quotas": {"train": 800, "validation": 50, "holdout": 50}
+    }
+  ]
+}

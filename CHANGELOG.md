@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — external corpus and bilingual candidate pilot (2026-12-09)
+
+- Add SHA-bound, source/terms/objective-aware external-corpus preparation and a deterministic 10,000-example private pilot.
+- Keep EN/ES separate, reserve complete known groups, and record previously curated reserve status honestly.
+- Add opt-in `EXTERNAL_CANDIDATE` training-reader preflight; prevent gradient execution on this unreviewed role.
+- Verify provenance, split isolation, strict JSON, path safety and no reserved-text reads; retain legacy smoke/owner behavior.
+- ADR-0039, AWF-R049 and external-corpus guide; no datasets or weights published.
+
 ## Unreleased — project-owner AI agent review (S2 draft PR #39)
 
 - Introduce a separate **OWNER-GOVERNED / EVAL_ONLY** workflow with two

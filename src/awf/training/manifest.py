@@ -130,15 +130,24 @@ def load_training_dataset(
     expected_sha256: str,
     allow_synthetic_smoke: bool,
     owner_authorized: bool,
+    allow_external_candidates: bool = False,
 ) -> TrainingDataset:
     """Validate source binding, group isolation and explicit train permissions.
 
     Rights and independence cannot be proved from a self-authored JSON field.
     Owner-attested text requires an explicit CLI authorization on every run.
     """
-    data = _read_regular(manifest_path, max_bytes=64 * 1024)
+    data = _read_regular(manifest_path, max_bytes=1024 * 1024)
     _expected_hash(data, expected_sha256)
     manifest = _strict_json(data)
+    if manifest.get("dataset_role") == "EXTERNAL_CANDIDATE":
+        if not allow_external_candidates:
+            raise ValueError("external candidate requires explicit opt-in")
+        from awf.training.external_corpus import load_external_dataset
+
+        return load_external_dataset(manifest_path, manifest, expected_sha256)
+    if len(data) > 64 * 1024:
+        raise ValueError("legacy manifest exceeds allowed bounds")
     if set(manifest) != {"schema_version", "dataset_role", "source_rights", "splits"}:
         raise ValueError("unrecognized training manifest")
     if manifest["schema_version"] != "1.0.0":
