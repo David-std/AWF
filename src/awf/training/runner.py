@@ -142,12 +142,19 @@ def run_training(
         "semantic_equivalence_verified": False,
         "holdout_opened": False,
         "holdout_evaluated": False,
-        "training_authorization_basis": "OWNER_ATTESTATION_NOT_INDEPENDENT",
+        "training_authorization_basis": (
+            "EXTERNAL_CANDIDATE_NOT_AUTHORIZED"
+            if dataset.role == "EXTERNAL_CANDIDATE"
+            else "OWNER_ATTESTATION_NOT_INDEPENDENT"
+        ),
         "model_quality_certified": False,
         "document_acceptance": "NEEDS_REVIEW",
     }
     if not execute:
         return {**basic, "status": "PREFLIGHT_ONLY", "gradient_updates_observed": 0}
+
+    if dataset.role == "EXTERNAL_CANDIDATE":
+        raise ValueError("external candidate preparation does not authorize gradient execution")
 
     torch = importlib.import_module("torch")
     trl = importlib.import_module("trl")
@@ -280,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--allow-synthetic-smoke", action="store_true")
     parser.add_argument("--owner-authorized", action="store_true")
+    parser.add_argument("--allow-external-candidates", action="store_true")
     args = parser.parse_args(argv)
     try:
         source = load_training_dataset(
@@ -287,6 +295,7 @@ def main(argv: list[str] | None = None) -> int:
             expected_sha256=args.manifest_sha256,
             allow_synthetic_smoke=args.allow_synthetic_smoke,
             owner_authorized=args.owner_authorized,
+            allow_external_candidates=args.allow_external_candidates,
         )
         profile = load_profile(args.profile)
         result = run_training(

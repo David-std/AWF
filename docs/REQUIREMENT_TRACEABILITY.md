@@ -380,3 +380,12 @@ Véanse [ADR-0015](adr/0015-durable-edit-and-finding-transitions.md) y
 - **Contract:** metadata-only, SHA-pinned `gold_intake.py`, exact role/split/rights-claim fields, A/B conditions and immutable source identifiers. Detects author/document/source **and content-hash** split collisions. Holds sealed-test annotations out of development. Two distinct declared reviewers per criterion, unknown/disagreement not treated as PASS, confirmed critical drift dominates unknown.
 - **Evidence:** 15 local synthetic tests PASS including parser/CLI negative checks; Ruff lint local PASS. CI at exact code SHA `98b52c959ad1c747e5c8997c8597985ce1aaed91` must be checked separately, as must the documentation commit. See [ADR-0038](adr/0038-blind-gold-candidate-intake.md), [usage](GOLD_INTAKE_S3.md), [reviewer instructions](GOLD_REVIEWER_INSTRUCTIONS_S3.md) and [handoff](handoffs/2026-10-21-S3-PR47-GOLD-INTAKE.md).
 - **Never upgraded:** rights source material **not** opened or independently verified, two real qualified humans **not** evidenced, no gold adjudication, no semantic/citation accuracy result, no meaningful paired academic benchmark. 168 legacy MUST remain UNRESOLVED; 16 DEFERRED_LAB remain EVAL_ONLY.
+
+
+## AWF-R049 — External-corpus candidate import and bilingual pilot (2026-12-09)
+
+- Code: `training/external_corpus.py`, opt-in v2 branch in `training/manifest.py`, preflight/execute separation in `training/runner.py`, and explicit `external_candidate_mix_v1.json` tracks.
+- Private execution: 8,800 candidate train + 750 development + 450 previously curated reserved records; real content/provenance hashes and source/objective/language labels. No automatic EN→ES translation or assumed detector transfer.
+- Tests cover source/file tampering, strict JSON, quotas, metadata schema, source/group isolation, path traversal/symlinks, no overwrite, deterministic selection, no reserved-text/provenance reads and candidate rejection before ML imports. Existing schema-1 smoke/owner cases remain tested.
+- Boundaries: `EXTERNAL_CANDIDATE` is preflight-only; no legal/scientific/semantic promotion, independent gold, new SFT or detector benchmark. Public Git contains no corpus text or weights.
+- Decisions and usage: [ADR-0039](adr/0039-external-corpus-candidate-pilot.md), [external-corpus guide](EXTERNAL_CORPUS_S3.md).

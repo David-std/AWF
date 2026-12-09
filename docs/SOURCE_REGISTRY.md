@@ -100,3 +100,12 @@ or experimental proof that a specific historical AWS rule is correct.
 These references motivate model-run instrumentation, blinded controls and
 human owner accountability. They do **not** establish that using AI rather
 than a third-party reviewer guarantees more objective decisions.
+
+
+## External-corpus pilot, 2026-12-09 (AWF-R049)
+
+- [CoEdIT](https://huggingface.co/datasets/grammarly/coedit), [IteraTeR](https://huggingface.co/datasets/wanyu/IteraTeR_full_sent), [mEdIT](https://huggingface.co/datasets/grammarly/medit) and [Beemo](https://huggingface.co/datasets/toloka/beemo): `OPEN_DATA` candidates. Public cards describe source terms; they do not prove chain of title or independent semantic quality. mEdIT is noncommercial; Beemo has field/model-specific conditions. Actual private curation hashes and source commits are retained in the candidate bundle.
+- [Phrasly benchmark](https://phrasly.ai/benchmarks): `VENDOR_BENCHMARK`. In the reviewed November CSV, 59/60 cases have zero Pangram AI fraction and one is mixed. This is not an AWF result, not independent replication, and not Spanish transfer evidence. The CSV lacks rewritten outputs and is not used for SFT.
+- [StealthHumanizer training notes](https://github.com/rudra496/StealthHumanizer/blob/master/training/TRAINING.md): `IMPLEMENTATION_SOURCE`; its reported local detector is Fakespot RoBERTa, not evidence of Pangram performance.
+
+See [pilot guide](EXTERNAL_CORPUS_S3.md) and [ADR-0039](adr/0039-external-corpus-candidate-pilot.md). No external source is silently relabeled owner-authored.
