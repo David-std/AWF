@@ -462,6 +462,14 @@ def load_external_dataset(
         or receipt.get("training_authorized") is not False
     ):
         raise ValueError("invalid external preparation claims")
+    return validate_external_partitions(manifest_path, manifest, receipt, digest)
+
+
+def validate_external_partitions(
+    manifest_path: Path, manifest: dict[str, Any], receipt: dict[str, Any], digest: str
+) -> TrainingDataset:
+    """Share bounded development reads and lineage checks; never open reserve data."""
+    folder = manifest_path.parent
     provenance_raw = _pinned(
         _relative(folder, "provenance.jsonl"),
         receipt.get("provenance_sha256"),
@@ -521,7 +529,9 @@ def load_external_dataset(
                 raise ValueError("external normalized content leakage or tamper")
     if seen != set(expected):
         raise ValueError("missing development provenance")
-    return TrainingDataset(ROLE, digest, train_sha, val_sha, reserve_sha, train, validation, rights)
+    return TrainingDataset(
+        ROLE, digest, train_sha, val_sha, reserve_sha, train, validation, manifest["source_rights"]
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
