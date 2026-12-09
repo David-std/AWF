@@ -42,3 +42,11 @@ Read ADR-0039, `EXTERNAL_CORPUS_S3.md`, `config/training/external_candidate_mix_
 The user confirmed Phrasly Ultra as the vendor inspiration. Its published 59/60 zero-Pangram-AI cases are vendor evidence, not an AWF result or a source of training outputs. General editing support is not interchangeable with AI-to-expert reconstruction. Translation creates a derivative; retain ancestry and group the original and translated versions together if a later experiment uses it.
 
 Next: decide source-use eligibility and pilot quality using the stratified review sample, measure prompt+completion token lengths against the real tokenizer, and add a separately documented execution-approved external-data path. Then a deliberate bounded SFT run can be considered. Candidate preflight itself grants neither rights nor semantic/gold approval. No independent academic holdout was created in this task.
+
+## Later tokenizer measurement (same candidate snapshot)
+
+The CPU-only profiler succeeded with Qwen's exact pinned tokenizer, Transformers 5.0.0, tokenizers 0.22.2 and Jinja2 3.1.6. It used the runner's actual message formatting, explicit token IDs (`return_dict=False`), no truncation, no weights, no GPU, no reserve reads. Private profiler: `/workspace/work/awf-tokenization/profile_budget.py`; private metadata: `.awf/external-pilot-v1/token_budget.json`. Public metadata-only copy: `provenance/external-pilot-token-budget-2026-12-09.json`.
+
+At 256 tokens, 7,967/8,800 training conversations fit, but only 202/800 AI→expert pairs fit and 394 of those prompts already reach the limit. At 1,024 tokens, 8,720/8,800 fit, including 730/800 reconstruction pairs. Maximum is 2,129 tokens. Do not reuse the 256-token smoke profile for this corpus without an explicit overflow policy. GPU fit is unmeasured. No training was performed.
+
+Initial code commit `05b74e7525c26aea0722a5a700bce15be5b3c1a2` is on [draft PR #48](https://github.com/David-std/AWF/pull/48). Its initial Linux CI jobs passed; Windows and the later documentation commit each require their own final status check. This addendum changes metadata/docs only, not executable training code.

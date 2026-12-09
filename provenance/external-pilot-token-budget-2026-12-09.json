@@ -1,0 +1,281 @@
+{
+  "gradient_updates": 0,
+  "jinja2_version": "3.1.6",
+  "manifest_sha256": "9a2ec55aee7e99216fbcca1ee7daf8f4216c3f9ff95c73fc870c60fe56c9076a",
+  "method": "exact apply_chat_template on runner._dataset_view prompt+completion with no truncation",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "model_weights_downloaded": false,
+  "python_version": "3.12.14",
+  "reserve_opened": false,
+  "statistics": {
+    "train/all": {
+      "fully_fit": {
+        "1024": 8720,
+        "2048": 8799,
+        "256": 7967,
+        "512": 8396
+      },
+      "max": 2129,
+      "n": 8800,
+      "p50": 146,
+      "p90": 248,
+      "p95": 479,
+      "p99": 1006,
+      "prompt_p95": 282,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 491,
+        "512": 114
+      },
+      "total_tokens": 1653112
+    },
+    "train/editing_en": {
+      "fully_fit": {
+        "1024": 5997,
+        "2048": 6000,
+        "256": 5850,
+        "512": 5991
+      },
+      "max": 1814,
+      "n": 6000,
+      "p50": 133,
+      "p90": 198,
+      "p95": 228,
+      "p99": 313,
+      "prompt_p95": 149,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 14,
+        "512": 3
+      },
+      "total_tokens": 869362
+    },
+    "train/editing_es": {
+      "fully_fit": {
+        "1024": 1993,
+        "2048": 2000,
+        "256": 1915,
+        "512": 1919
+      },
+      "max": 1338,
+      "n": 2000,
+      "p50": 158,
+      "p90": 188,
+      "p95": 204,
+      "p99": 938,
+      "prompt_p95": 144,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 83,
+        "512": 19
+      },
+      "total_tokens": 374352
+    },
+    "train/en": {
+      "fully_fit": {
+        "1024": 6727,
+        "2048": 6799,
+        "256": 6052,
+        "512": 6477
+      },
+      "max": 2129,
+      "n": 6800,
+      "p50": 139,
+      "p90": 275,
+      "p95": 491,
+      "p99": 1050,
+      "prompt_p95": 293,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 408,
+        "512": 95
+      },
+      "total_tokens": 1278760
+    },
+    "train/es": {
+      "fully_fit": {
+        "1024": 1993,
+        "2048": 2000,
+        "256": 1915,
+        "512": 1919
+      },
+      "max": 1338,
+      "n": 2000,
+      "p50": 158,
+      "p90": 188,
+      "p95": 204,
+      "p99": 938,
+      "prompt_p95": 144,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 83,
+        "512": 19
+      },
+      "total_tokens": 374352
+    },
+    "train/reconstruction_en": {
+      "fully_fit": {
+        "1024": 730,
+        "2048": 799,
+        "256": 202,
+        "512": 486
+      },
+      "max": 2129,
+      "n": 800,
+      "p50": 418,
+      "p90": 982,
+      "p95": 1178,
+      "p99": 1513,
+      "prompt_p95": 635,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 394,
+        "512": 92
+      },
+      "total_tokens": 409398
+    },
+    "validation/all": {
+      "fully_fit": {
+        "1024": 746,
+        "2048": 750,
+        "256": 681,
+        "512": 711
+      },
+      "max": 1337,
+      "n": 750,
+      "p50": 146,
+      "p90": 249,
+      "p95": 543,
+      "p99": 958,
+      "prompt_p95": 304,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 43,
+        "512": 11
+      },
+      "total_tokens": 140812
+    },
+    "validation/editing_en": {
+      "fully_fit": {
+        "1024": 500,
+        "2048": 500,
+        "256": 482,
+        "512": 499
+      },
+      "max": 746,
+      "n": 500,
+      "p50": 133,
+      "p90": 202,
+      "p95": 242,
+      "p99": 322,
+      "prompt_p95": 160,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 2,
+        "512": 0
+      },
+      "total_tokens": 73107
+    },
+    "validation/editing_es": {
+      "fully_fit": {
+        "1024": 199,
+        "2048": 200,
+        "256": 186,
+        "512": 186
+      },
+      "max": 1027,
+      "n": 200,
+      "p50": 159,
+      "p90": 198,
+      "p95": 830,
+      "p99": 958,
+      "prompt_p95": 456,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 14,
+        "512": 3
+      },
+      "total_tokens": 41618
+    },
+    "validation/en": {
+      "fully_fit": {
+        "1024": 547,
+        "2048": 550,
+        "256": 495,
+        "512": 525
+      },
+      "max": 1337,
+      "n": 550,
+      "p50": 137,
+      "p90": 255,
+      "p95": 462,
+      "p99": 938,
+      "prompt_p95": 272,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 29,
+        "512": 8
+      },
+      "total_tokens": 99194
+    },
+    "validation/es": {
+      "fully_fit": {
+        "1024": 199,
+        "2048": 200,
+        "256": 186,
+        "512": 186
+      },
+      "max": 1027,
+      "n": 200,
+      "p50": 159,
+      "p90": 198,
+      "p95": 830,
+      "p99": 958,
+      "prompt_p95": 456,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 14,
+        "512": 3
+      },
+      "total_tokens": 41618
+    },
+    "validation/reconstruction_en": {
+      "fully_fit": {
+        "1024": 47,
+        "2048": 50,
+        "256": 13,
+        "512": 26
+      },
+      "max": 1337,
+      "n": 50,
+      "p50": 462,
+      "p90": 938,
+      "p95": 1087,
+      "p99": 1337,
+      "prompt_p95": 580,
+      "prompt_reaches_limit": {
+        "1024": 0,
+        "2048": 0,
+        "256": 27,
+        "512": 8
+      },
+      "total_tokens": 26087
+    }
+  },
+  "tokenization_output": "return_dict=False; explicit list of input_ids",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizers_version": "0.22.2",
+  "transformers_version": "5.0.0"
+}

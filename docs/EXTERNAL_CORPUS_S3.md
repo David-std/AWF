@@ -51,8 +51,23 @@ The command ran against the private prepared corpus and returned exact plan quot
 - Development file: `4fd6728a9f901209809ed9788ab9eca96bdc94325a3b0b5a65fbcce49ee0b9fb`.
 - Reserved examples: `887e71596d34957ef47b3faa9f89cb9ce772f52fdda405248f7dd86628060ab4`.
 
-The local training runner returned `PREFLIGHT_ONLY`, 8,800 train and 750 development rows, zero gradient updates, and no reserve opening. This does not measure tokenizer fit, GPU memory, validation loss or model quality.
+The local training runner returned `PREFLIGHT_ONLY`, 8,800 train and 750 development rows, zero gradient updates, and no reserve opening. At that preparation stage, GPU memory, validation loss and model quality were not measured; the later CPU-only tokenizer measurement is below.
+
+## Measured tokenizer budget, same private pilot
+
+CPU-only Transformers 5.0.0, tokenizers 0.22.2 and Jinja2 3.1.6 loaded only the pinned Qwen tokenizer, with no model weights or torch. Tokenization used the actual runner `_dataset_view` system/user/assistant messages and `apply_chat_template(tokenize=True, return_dict=False, add_generation_prompt=False)` on prompt + completion, without truncation. The reserved partition and its provenance were not opened.
+
+| Training subset | Records | Fits 256 | Fits 512 | Fits 1,024 | Fits 2,048 |
+|---|---:|---:|---:|---:|---:|
+| All | 8,800 | 7,967 | 8,396 | 8,720 | 8,799 |
+| EN support | 6,000 | 5,850 | 5,991 | 5,997 | 6,000 |
+| ES support | 2,000 | 1,915 | 1,919 | 1,993 | 2,000 |
+| AI→expert EN | 800 | 202 | 486 | 730 | 799 |
+
+The inherited 256-token smoke profile would truncate 598/800 reconstruction pairs; 394 reconstruction prompts already reach that limit before completion. At 1,024, 80/8,800 complete training conversations still exceed the budget (70 are reconstruction pairs). The longest conversation has 2,129 tokens. Keep these cases intact in the source snapshot; do not silently truncate, relabel or discard them. A future execution policy must choose a measured memory-safe context limit and explicitly report any overflow exclusions or separately validated segmentation.
+
+[Full metadata-only token report](../provenance/external-pilot-token-budget-2026-12-09.json) includes per-language/track train and development percentiles. It is a length measurement, not GPU fit or model accuracy. Failed profiler setup attempts (missing Jinja2, then the Transformers 5 BatchEncoding return default) were corrected before this successful measurement; no failure was recorded as a valid token count.
 
 ## Next execution increment
 
-Review source-specific conditions and the 80-row stratified curation sample, decide which source/operation subset is eligible for research training, and profile actual prompt+completion token lengths. Introduce a separately documented execution-approved role/policy when those decisions are concrete. Preserve this candidate snapshot rather than mutating its rights flags. Keep English and Spanish quality and detector experiments separate, and record translation ancestry if a later experiment uses translated material.
+Review source-specific conditions and the 80-row stratified curation sample, decide which source/operation subset is eligible for research training, and use the measured prompt+completion token lengths to choose a bounded context policy. Introduce a separately documented execution-approved role/policy when those decisions are concrete. Preserve this candidate snapshot rather than mutating its rights flags. Keep English and Spanish quality and detector experiments separate, and record translation ancestry if a later experiment uses translated material.
