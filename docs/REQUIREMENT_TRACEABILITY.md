@@ -389,3 +389,11 @@ Véanse [ADR-0015](adr/0015-durable-edit-and-finding-transitions.md) y
 - Tests cover source/file tampering, strict JSON, quotas, metadata schema, source/group isolation, path traversal/symlinks, no overwrite, deterministic selection, no reserved-text/provenance reads and candidate rejection before ML imports. Existing schema-1 smoke/owner cases remain tested.
 - Boundaries: `EXTERNAL_CANDIDATE` is preflight-only; no legal/scientific/semantic promotion, independent gold, new SFT or detector benchmark. Public Git contains no corpus text or weights.
 - Decisions and usage: [ADR-0039](adr/0039-external-corpus-candidate-pilot.md), [external-corpus guide](EXTERNAL_CORPUS_S3.md).
+
+
+## AWF-R050 — Source-declared noncommercial research and exact context (2026-12-09)
+
+- `training/research_data.py` verifies pinned dataset/model card declarations, limits use scope and filters unknown generators and context overflows; `token_budget.py` measures the actual runner conversational format without weights or reserve reads.
+- Schema 2.1 `EXTERNAL_RESEARCH` requires explicit research opt-in and operator authorization; current context must match the prepared policy and is recomputed before model weights. Legacy contracts and non-executable candidates remain supported.
+- Actual private subset: 8,219 train / 712 development, including 229 direct expert-edited AI training pairs and 1,993 Spanish training pairs, all fitting 1,024 tokens. Source-declared rights are not independent certification, and the old reserve remains previously curated material.
+- Evidence: [guide](EXTERNAL_RESEARCH_S3.md), [ADR-0040](adr/0040-source-declared-research-and-context.md), metadata-only readiness report in `provenance/`, synthetic/adversarial unit tests and current handoff. No gradient/quality/detector result is claimed.

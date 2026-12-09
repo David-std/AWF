@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "NONCOMMERCIAL_LOCAL_RESEARCH",
+  "basis": "SOURCE_PUBLISHED_LICENSE_DECLARATIONS",
+  "commercial_use_authorized": false,
+  "redistribution_authorized": false,
+  "independently_verified": false,
+  "sources": [
+    {
+      "repository": "grammarly/coedit",
+      "revision": "e9a255c33ef910bc33a9d2b522653fa87521583e",
+      "declared_license": "apache-2.0",
+      "card_file": "grammarly_coedit.md",
+      "card_sha256": "6ade266ee39776a2e283870eab9c0c5e4099d88eefe951711a110eb045014efd",
+      "source_url": "https://huggingface.co/datasets/grammarly/coedit/raw/e9a255c33ef910bc33a9d2b522653fa87521583e/README.md",
+      "allowed_generators": []
+    },
+    {
+      "repository": "grammarly/medit",
+      "revision": "7dd1f4ffb87541251db0c4ecc734376d6b1a463e",
+      "declared_license": "cc-by-nc-4.0",
+      "card_file": "grammarly_medit.md",
+      "card_sha256": "73c4bd0afdc39ad2e85040c0f0fa3c8b3e7ecc62e79dce52fc667a3e11a4968c",
+      "source_url": "https://huggingface.co/datasets/grammarly/medit/raw/7dd1f4ffb87541251db0c4ecc734376d6b1a463e/README.md",
+      "allowed_generators": []
+    },
+    {
+      "repository": "wanyu/IteraTeR_full_sent",
+      "revision": "845aaad797f618d1f8c9b42c3cb5919f0becdb2a",
+      "declared_license": "apache-2.0",
+      "card_file": "wanyu_IteraTeR_full_sent.md",
+      "card_sha256": "9d104ca9efa063729d8abf20f1f952bad8b8a55e5b599d54320addca8afc1b8a",
+      "source_url": "https://huggingface.co/datasets/wanyu/IteraTeR_full_sent/raw/845aaad797f618d1f8c9b42c3cb5919f0becdb2a/README.md",
+      "allowed_generators": []
+    },
+    {
+      "repository": "wanyu/IteraTeR_human_sent",
+      "revision": "e22e0371dac444239b944f9293f5b491d62b73f0",
+      "declared_license": "apache-2.0",
+      "card_file": "wanyu_IteraTeR_human_sent.md",
+      "card_sha256": "bce7ed1c2b2853aa94548bf43f46f425f91ac8f2c08436b4ddf519b4ffc14be2",
+      "source_url": "https://huggingface.co/datasets/wanyu/IteraTeR_human_sent/raw/e22e0371dac444239b944f9293f5b491d62b73f0/README.md",
+      "allowed_generators": []
+    },
+    {
+      "repository": "toloka/beemo",
+      "revision": "9c014107fe9b85c4c784c1ce3a43b0b7b0a6d162",
+      "declared_license": "mit",
+      "card_file": "toloka_beemo.md",
+      "card_sha256": "868fe1e745a494455ead843006d1a6cd0bfd75e831be90d4feeeedf6d958e25d",
+      "source_url": "https://huggingface.co/datasets/toloka/beemo/raw/9c014107fe9b85c4c784c1ce3a43b0b7b0a6d162/README.md",
+      "allowed_generators": [
+        {
+          "model": "HuggingFaceH4/zephyr-7b-beta",
+          "revision": "892b3d7a7b1cf10c7a701c60881cd93df615734c",
+          "license": "mit",
+          "sha256": "eacdab1abc53c2aa8514c7e22c2d7ea54d2a763ef446201992e077b4de8f3539",
+          "card_file": "HuggingFaceH4_zephyr-7b-beta.md",
+          "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta/raw/892b3d7a7b1cf10c7a701c60881cd93df615734c/README.md"
+        },
+        {
+          "model": "mistralai/Mistral-7B-Instruct-v0.1",
+          "revision": "b1e7b9fc50d01ccbe4a30510386aba6f6adb1806",
+          "license": "apache-2.0",
+          "sha256": "b48ba429779e88b6362b3e5ac7aa4dce3434bc7b2b0ee8cf34ceb0889c121c0f",
+          "card_file": "mistralai_Mistral-7B-Instruct-v0.1.md",
+          "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/raw/b1e7b9fc50d01ccbe4a30510386aba6f6adb1806/README.md"
+        },
+        {
+          "model": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+          "revision": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+          "license": "apache-2.0",
+          "sha256": "b18a029ab6963341c72c7018efd61a600f794efd5945a2bf0d80960bfd624ff0",
+          "card_file": "mistralai_Mixtral-8x7B-Instruct-v0.1.md",
+          "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/raw/602298b38fe326f77cfaa480a57cd0494aaf3bfb/README.md"
+        }
+      ]
+    }
+  ]
+}

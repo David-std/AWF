@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — source-declared external research and context policy (2026-12-09)
+
+- Add pinned publisher dataset/model declarations scoped to local noncommercial research; separate source declaration from independently verified rights.
+- Measure exact per-example Qwen conversational lengths, exclude overflow without changing originals, and recheck context before loading training weights.
+- Add an explicitly opted-in/owner-authorized `EXTERNAL_RESEARCH` role while retaining the non-executable candidate role and older contracts.
+- Prepare actual 8,219/712 research partitions with 229 direct reconstruction training pairs, 1,993 Spanish training pairs and an untouched prior reserve.
+- Add a bounded 1,024-token / 128-step LoRA research profile, ADR-0040, tests, guide and metadata-only readiness report. No new SFT or detector submission.
+
 ## Unreleased — external corpus and bilingual candidate pilot (2026-12-09)
 
 - Add SHA-bound, source/terms/objective-aware external-corpus preparation and a deterministic 10,000-example private pilot.

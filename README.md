@@ -2,7 +2,7 @@
 
 **AWF Neural Engine** is an engineering and machine-learning project for traceable academic text revision in Spanish and English. The goal is to preserve meaning, citations, evidence, and author intent while comparing pretrained editors, fine-tuned models, and explicit verification policies.
 
-**Status (2026-12-09):** `develop` contains PRs #10–#31; the current continuation is a draft stack through #47. This branch adds [external-corpus preparation](docs/EXTERNAL_CORPUS_S3.md): a real private 10,000-example EN/ES candidate pilot and opt-in CPU preflight. The earlier synthetic LoRA run remains documented; this increment performs no new training and establishes no detector or scholarly quality result. `main`/`develop` and the historical rule dispositions are unchanged.
+**Status (2026-12-09):** The current draft continuation adds [source-declared external research](docs/EXTERNAL_RESEARCH_S3.md): 8,219 private training pairs and 712 development pairs fully fitting a measured 1,024-token context, with source/model terms restrictions and no silent truncation. The earlier candidate snapshot is retained. Operator-scoped research loading is implemented; no new gradient run, independent gold or detector-quality result is claimed. `main`/`develop` and prior model artifacts are unchanged.
 
 ## Start here
 

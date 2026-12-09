@@ -131,6 +131,7 @@ def load_training_dataset(
     allow_synthetic_smoke: bool,
     owner_authorized: bool,
     allow_external_candidates: bool = False,
+    allow_external_research: bool = False,
 ) -> TrainingDataset:
     """Validate source binding, group isolation and explicit train permissions.
 
@@ -140,6 +141,14 @@ def load_training_dataset(
     data = _read_regular(manifest_path, max_bytes=1024 * 1024)
     _expected_hash(data, expected_sha256)
     manifest = _strict_json(data)
+    if manifest.get("dataset_role") == "EXTERNAL_RESEARCH":
+        if not allow_external_research or not owner_authorized:
+            raise ValueError("external research requires explicit opt-in and owner authorization")
+        from awf.training.research_data import load_research_dataset
+
+        return load_research_dataset(
+            manifest_path, expected_sha256, owner_authorized=owner_authorized
+        )
     if manifest.get("dataset_role") == "EXTERNAL_CANDIDATE":
         if not allow_external_candidates:
             raise ValueError("external candidate requires explicit opt-in")

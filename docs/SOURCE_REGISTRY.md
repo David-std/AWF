@@ -109,3 +109,8 @@ than a third-party reviewer guarantees more objective decisions.
 - [StealthHumanizer training notes](https://github.com/rudra496/StealthHumanizer/blob/master/training/TRAINING.md): `IMPLEMENTATION_SOURCE`; its reported local detector is Fakespot RoBERTa, not evidence of Pangram performance.
 
 See [pilot guide](EXTERNAL_CORPUS_S3.md) and [ADR-0039](adr/0039-external-corpus-candidate-pilot.md). No external source is silently relabeled owner-authored.
+
+
+## External research source declarations (AWF-R050)
+
+`config/training/external_research_sources_v1.json` records the exact card SHA/revision and URL for each admitted dataset and generator declaration. The policy's basis is `SOURCE_PUBLISHED_LICENSE_DECLARATIONS`, scope `NONCOMMERCIAL_LOCAL_RESEARCH`, with independent verification, commercial authorization and redistribution authorization all false. Beemo generator admission is limited to checked MIT/Apache declarations; custom/other model terms remain excluded pending review. This is an experimental-use decision, not a new formal source-rights authority. See ADR-0040 and `EXTERNAL_RESEARCH_S3.md`.

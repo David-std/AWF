@@ -150,11 +150,36 @@ def run_training(
         "model_quality_certified": False,
         "document_acceptance": "NEEDS_REVIEW",
     }
+    if dataset.role == "EXTERNAL_RESEARCH":
+        if (
+            dataset.rights_claim.get("purpose") != "NONCOMMERCIAL_LOCAL_RESEARCH"
+            or dataset.rights_claim.get("operator_authorized") is not True
+            or dataset.rights_claim.get("max_length") != profile["max_length"]
+        ):
+            raise ValueError("research profile must match scoped authorization and context policy")
+        basic["training_authorization_basis"] = (
+            "OPERATOR_NONCOMMERCIAL_RESEARCH_SOURCE_DECLARATIONS"
+        )
+        basic["source_policy_sha256"] = dataset.rights_claim["source_policy_sha256"]
+        basic["usage_scope"] = "NONCOMMERCIAL_LOCAL_RESEARCH"
+        basic["commercial_use_authorized"] = False
+        basic["redistribution_authorized"] = False
+        basic["overflow_policy"] = "EXCLUDE_KEEP_ORIGINAL_NO_TRUNCATION"
     if not execute:
         return {**basic, "status": "PREFLIGHT_ONLY", "gradient_updates_observed": 0}
 
     if dataset.role == "EXTERNAL_CANDIDATE":
         raise ValueError("external candidate preparation does not authorize gradient execution")
+
+    research_tokenizer = None
+    if dataset.role == "EXTERNAL_RESEARCH":
+        from awf.training.token_budget import enforce_runtime_budget
+
+        tokenizer_module = importlib.import_module("transformers")
+        research_tokenizer = tokenizer_module.AutoTokenizer.from_pretrained(
+            BASE_MODEL, revision=MODEL_REVISION, trust_remote_code=False
+        )
+        enforce_runtime_budget(dataset, research_tokenizer, profile["max_length"])
 
     torch = importlib.import_module("torch")
     trl = importlib.import_module("trl")
@@ -191,11 +216,11 @@ def run_training(
         raise ValueError("training output path collision")
     target.mkdir(mode=0o700)
     model = transformers.AutoModelForCausalLM.from_pretrained(BASE_MODEL, **model_opts)
-    tokenizer = transformers.AutoTokenizer.from_pretrained(
-        BASE_MODEL,
-        revision=MODEL_REVISION,
-        trust_remote_code=False,
-    )
+    tokenizer = research_tokenizer
+    if tokenizer is None:
+        tokenizer = transformers.AutoTokenizer.from_pretrained(
+            BASE_MODEL, revision=MODEL_REVISION, trust_remote_code=False
+        )
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     adapter = peft.LoraConfig(
@@ -288,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-synthetic-smoke", action="store_true")
     parser.add_argument("--owner-authorized", action="store_true")
     parser.add_argument("--allow-external-candidates", action="store_true")
+    parser.add_argument("--allow-external-research", action="store_true")
     args = parser.parse_args(argv)
     try:
         source = load_training_dataset(
@@ -296,6 +322,7 @@ def main(argv: list[str] | None = None) -> int:
             allow_synthetic_smoke=args.allow_synthetic_smoke,
             owner_authorized=args.owner_authorized,
             allow_external_candidates=args.allow_external_candidates,
+            allow_external_research=args.allow_external_research,
         )
         profile = load_profile(args.profile)
         result = run_training(
